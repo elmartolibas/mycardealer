@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EMT — Car Dealer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <div class="brand">
+        <div class="logo">
+          <img src="images/MY_LOGO.jpg" alt="Car Dealer Logo">
+        </div>
+        <div>
+          <div class="brand-name">EMT Car Dealer</div>
+          <div class="small">Quality Cars • Great Deals</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#inventory">Inventory</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="left">
+        <h1>Welcome to EMT — Your Trusted Car Dealer</h1>
+        <p class="small">Browse our selection of quality cars, find the perfect vehicle for you, and get the best financing options available.</p>
+        <div class="hero-buttons">
+          <button class="btn" onclick="document.getElementById('inventory').scrollIntoView({behavior:'smooth'})">View Inventory</button>
+          <button class="btn secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=800&q=60" alt="car"/>
+    </section>
+
+    <!-- Inventory -->
+    <section id="inventory">
+      <div class="menu-header">
+        <h2>Available Cars</h2>
+        <div class="small">All prices are demo values</div>
+      </div>
+
+      <div class="controls">
+        <div class="search">
+          <input id="search" type="search" placeholder="Search sedan, SUV, pickup..." oninput="renderMenu()">
+        </div>
+        <div class="tags">
+          <div class="tag" onclick="filterCategory('All')">All</div>
+          <div class="tag" onclick="filterCategory('Sedan')">Sedan</div>
+          <div class="tag" onclick="filterCategory('SUV')">SUV</div>
+          <div class="tag" onclick="filterCategory('Pickup')">Pickup</div>
+        </div>
+      </div>
+
+      <div id="menuGrid" class="grid"></div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2>About Us</h2>
+      <p class="small">EMT Car Dealer is a demo website showcasing a functional inventory system, persistent cart (using localStorage), and a simulated checkout. Use this project as a base for building real dealer platforms with financing, trade-in, and backend integrations.</p>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <form id="contactForm" class="contact-form">
+        <input id="name" placeholder="Your name" required>
+        <input id="email" type="email" placeholder="Email" required>
+        <textarea id="message" placeholder="Message" rows="4" required></textarea>
+        <div class="contact-actions">
+          <button class="btn" type="submit">Send Message</button>
+          <div id="contactStatus" class="small"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Cart -->
+  <div class="cart" id="cartBox">
+    <h4>Your Selection</h4>
+    <div id="cartItems"></div>
+    <div class="cart-total">
+      <div class="small">Total</div>
+      <div id="cartTotal" class="total-price">$0.00</div>
+    </div>
+    <div class="cart-actions">
+      <button class="btn" onclick="checkout()">Checkout</button>
+      <button class="btn secondary" onclick="clearCart()">Clear</button>
+    </div>
+    <div id="checkoutMsg" class="small"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <strong>EMT Car Dealer</strong>
+        <div class="small">123 Demo St, Cityville</div>
+      </div>
+      <div class="small">© <span id="year"></span> EMT Car Dealer — Demo</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
